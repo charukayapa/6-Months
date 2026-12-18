@@ -1,0 +1,29 @@
+{
+  "name": "6-month",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build && node scripts/cache.mjs && node scripts/standalone.mjs",
+    "preview": "vite preview",
+    "test": "node --test scripts/model.test.js",
+    "assets": "node scripts/assets.mjs",
+    "check": "node scripts/check.mjs --standalone && node scripts/rollover.mjs",
+    "mobile": "node scripts/mobile.mjs",
+    "rewards": "node scripts/rewards.mjs",
+    "skies": "node scripts/render-skies.mjs",
+    "test:three": "node scripts/three.mjs"
+  },
+  "dependencies": {
+    "@fontsource-variable/dm-sans": "5",
+    "@fontsource/jersey-10": "5",
+    "lucide": "0.468.0",
+    "three": "^0.187.0"
+  },
+  "devDependencies": {
+    "playwright": "1.56.1",
+    "sharp": "0.34.5",
+    "vite": "^6.4.0"
+  }
+}

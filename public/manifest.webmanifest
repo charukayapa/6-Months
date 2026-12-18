@@ -1,0 +1,5 @@
+{
+ "name":"6 Month","short_name":"6 Month","display":"standalone","id":"./","start_url":"./","scope":"./",
+ "background_color":"#100f20","theme_color":"#17142f",
+ "icons":[{"src":"icon-192.png","type":"image/png","sizes":"192x192"},{"src":"icon-512.png","type":"image/png","sizes":"512x512","purpose":"any maskable"}]
+}
