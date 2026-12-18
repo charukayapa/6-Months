@@ -2,6 +2,21 @@
 
 Everything can change in six months.
 
+## Publish on GitHub Pages
+
+The production site is ready in `docs/`. The repository root contains the Vite development entry point. Choose `/docs` when publishing.
+
+1. In GitHub Desktop, select **6-Months** and **main**, then click **Push origin**.
+2. Open [Settings → Pages](https://github.com/charukayapa/6-Months/settings/pages). Under **Build and deployment**, set **Source** to **Deploy from a branch**.
+3. Select **main** and **/docs**, then click **Save**.
+4. After deployment succeeds, open [6 Month](https://charukayapa.github.io/6-Months/). If you use a custom domain, use the URL shown in Pages settings.
+
+Plan for visitors to see the default checklist and artwork. Your check-ins, personal edits and reward history remain in browser storage. Export a backup from the local app and restore it at the new address to move your progress. Keep the backup private.
+
+For future changes, run `npm run build`, then `npm run check:pages`. Commit the source changes and refreshed `docs/` folder together and push to `main`. GitHub Pages picks up those changes automatically.
+
+[GitHub's publishing source guide](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site)
+
 ## On this PC
 
 Open **6 Month.html** in Chrome or Edge. The artwork, code, fonts and music are included. Keep the file in the same location and use the same browser profile so the browser can find your saved progress.
@@ -53,7 +68,7 @@ Use **Settings → Export backup** regularly and before switching devices. Treat
 
 ## iPhone Home Screen
 
-1. Serve the contents of **dist/** together on an HTTPS static host. **6-Month-Web.zip** contains those files with index.html at the archive root. The host controls who can see the app and its default task names. Your local progress is separate.
+1. Publish on GitHub Pages using the steps above, or serve **dist/** on another HTTPS static host.
 2. Open the hosted link in Safari on your iPhone. Tap Share → Add to Home Screen. Turn on Open as Web App if shown, then tap Add.
 3. Open the Home Screen icon online once to cache the app. Use that icon for daily tracking. You can then reopen the app offline.
 
@@ -64,7 +79,8 @@ Use **Settings → Export backup** regularly and before switching devices. Treat
 Use Node.js 22 or newer. Run `npm ci`, then `npm run dev`. The source files are in src/ and public/. Run `npm run assets` to regenerate the illustrated skies and pixel moon icons. The original built-in image generation prompts are in scripts/art-prompt.txt and scripts/sky-prompt.txt. Run `npm run skies` with Chrome installed to render the four 3D sky previews from src/worlds.js.
 
 - `npm test` checks dates, scoring, streaks and backup validation.
-- `npm run build` produces dist/ with an offline service worker, and the standalone HTML.
+- `npm run build` produces the offline web app in `dist/`, updates the GitHub Pages copy in `docs/` and generates the standalone HTML.
+- `npm run check:pages` tests the published folder locally at the exact project path in Chrome, including offline reloads.
 - `npm run preview` serves the production app locally.
 - `npm run check` runs the desktop browser tests with a temporary Chrome profile after building.
 - `npm run rewards` checks reward balances, upgrades, redemptions and touch controls in Chrome and WebKit.

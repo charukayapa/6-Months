@@ -5,7 +5,8 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "vite build && node scripts/cache.mjs && node scripts/standalone.mjs",
+    "build": "vite build && node scripts/cache.mjs && node scripts/standalone.mjs && node scripts/pages.mjs",
+    "check:pages": "node scripts/check-pages.mjs",
     "preview": "vite preview",
     "test": "node --test scripts/model.test.js",
     "assets": "node scripts/assets.mjs",

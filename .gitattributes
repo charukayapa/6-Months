@@ -1,2 +1,4 @@
 # Auto detect text files and perform LF normalization
 * text=auto
+# Keep the generated Pages files byte-identical to the offline cache build.
+docs/** -text linguist-generated=true
